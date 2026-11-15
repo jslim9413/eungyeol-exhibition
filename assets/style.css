@@ -1,4 +1,4 @@
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
 
 :root {
   --navy: #1E2A3A;
@@ -6,7 +6,7 @@
   --amber: #E8B86D;
   --cream: #F5EFE6;
   --muted: #B9B2A6;
-  --site-font: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --site-font: 'Gowun Dodum', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
 }
 
 /* ---------- Streamlit 기본 UI 숨기기 ---------- */
