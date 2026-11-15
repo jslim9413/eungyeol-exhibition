@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+:root {
+  --navy: #1E2A3A;
+  --navy-deep: #141D29;
+  --amber: #E8B86D;
+  --cream: #F5EFE6;
+  --muted: #B9B2A6;
+}
+
+/* ---------- Streamlit 기본 UI 숨기기 ---------- */
+#MainMenu, footer, header[data-testid="stHeader"],
+[data-testid="stToolbar"], [data-testid="stDecoration"],
+[data-testid="stStatusWidget"] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+.stApp {
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'Pretendard', sans-serif;
+}
+
+.block-container {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  max-width: 1080px;
+}
+
+/* ---------- 공통 ---------- */
+.serif { font-family: 'Gowun Batang', serif; }
+
+.section { padding: 110px 0 60px; width: 100%; }
+.outro, .footer { width: 100%; }
+
+.section-label {
+  font-family: 'Gowun Batang', serif;
+  color: var(--amber);
+  letter-spacing: 0.25em;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: 'Gowun Batang', serif;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 56px;
+  color: var(--cream);
+}
+
+.fade-in { opacity: 0; animation: fadeUp 1.4s ease forwards; }
+.delay-1 { animation-delay: .4s; }
+.delay-2 { animation-delay: .9s; }
+.delay-3 { animation-delay: 1.4s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 상단 메뉴 ---------- */
+.topnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 32px;
+  background: linear-gradient(to bottom, rgba(20,29,41,.85), rgba(20,29,41,0));
+  font-size: .85rem;
+}
+.topnav .logo { font-family: 'Gowun Batang', serif; color: var(--cream); }
+.topnav a {
+  color: var(--muted) !important; text-decoration: none !important;
+  margin-left: 22px; letter-spacing: .08em;
+}
+.topnav a:hover { color: var(--amber) !important; }
+
+/* ---------- 01 첫 화면 ---------- */
+.hero {
+  min-height: 100vh;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  background-size: cover; background-position: center;
+  position: relative;
+}
+.hero-name {
+  font-family: 'Gowun Batang', serif;
+  font-size: 3.4rem; font-weight: 700; margin: 0;
+  color: var(--cream);
+}
+.hero-name-en {
+  font-family: 'Gowun Batang', serif;
+  color: var(--amber); letter-spacing: .3em;
+  font-size: 1rem; margin-top: 6px;
+}
+.hero-contact { margin-top: 18px; font-size: .9rem; }
+.hero-contact a { color: var(--muted) !important; text-decoration: none !important; margin: 0 10px; }
+.hero-contact a:hover { color: var(--amber) !important; }
+.hero-quote {
+  font-family: 'Gowun Batang', serif;
+  font-size: 1.6rem; margin-top: 64px; color: var(--cream);
+  text-shadow: 0 0 24px rgba(232,184,109,.35);
+}
+.hero-desc { margin-top: 20px; line-height: 1.9; color: var(--muted); }
+.scroll-hint {
+  position: absolute; bottom: 36px;
+  color: var(--muted); font-size: .8rem; letter-spacing: .2em;
+  animation: bounce 2.2s infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); }
+}
+
+/* ---------- 02 작업 소개 ---------- */
+.intro-poem {
+  font-family: 'Gowun Batang', serif;
+  font-size: 1.35rem; line-height: 2.1;
+  text-align: center; margin-bottom: 64px;
+}
+.intro-body { max-width: 640px; margin: 0 auto; }
+.intro-body p {
+  line-height: 2; margin-bottom: 1.4em;
+  color: var(--cream); word-break: keep-all;
+}
+.intro-body strong { color: var(--amber); font-weight: 600; }
+
+/* ---------- 03 갤러리 ---------- */
+[data-testid="stImage"] img {
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.45);
+}
+.work-title {
+  font-family: 'Gowun Batang', serif;
+  font-size: 1.25rem; margin: 18px 0 8px; color: var(--cream);
+}
+.work-info { color: var(--amber); font-size: .8rem; margin-bottom: 8px; }
+.work-desc {
+  color: var(--muted); line-height: 1.85; font-size: .95rem;
+  word-break: keep-all; margin-bottom: 8px;
+}
+.placeholder {
+  aspect-ratio: 4 / 5;
+  border: 1px dashed rgba(232,184,109,.5);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 40%, rgba(232,184,109,.18), transparent 60%), var(--navy-deep);
+  color: var(--muted); font-size: .85rem; text-align: center;
+}
+
+.stButton > button {
+  background: transparent; color: var(--amber);
+  border: 1px solid rgba(232,184,109,.6); border-radius: 999px;
+  padding: 4px 18px; font-size: .8rem;
+}
+.stButton > button:hover { background: var(--amber); color: var(--navy); border-color: var(--amber); }
+
+/* 팝업(st.dialog) */
+div[role="dialog"] { background: var(--navy-deep) !important; color: var(--cream); }
+
+/* ---------- 04 마지막 화면 ---------- */
+.outro {
+  min-height: 90vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+}
+.outro p {
+  font-family: 'Gowun Batang', serif;
+  font-size: 1.45rem; line-height: 2; margin-bottom: 40px;
+}
+.outro .highlight { color: var(--amber); text-shadow: 0 0 22px rgba(232,184,109,.35); }
+.outro-name { font-family: 'Gowun Batang', serif; margin-top: 24px; font-size: 1.1rem; }
+.footer {
+  text-align: center; padding: 30px 0 40px;
+  color: var(--muted); font-size: .75rem;
+  border-top: 1px solid rgba(245,239,230,.08);
+}
+.footer a { color: var(--muted) !important; text-decoration: none !important; }
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 768px) {
+  .topnav { padding: 12px 16px; }
+  .topnav .menu a { margin-left: 12px; font-size: .75rem; }
+  .hero-name { font-size: 2.4rem; }
+  .hero-quote { font-size: 1.2rem; margin-top: 44px; }
+  .section { padding: 80px 0 40px; }
+  .section-title { font-size: 1.5rem; margin-bottom: 36px; }
+  .intro-poem { font-size: 1.1rem; }
+  .outro p { font-size: 1.15rem; }
+}
