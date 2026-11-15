@@ -68,7 +68,7 @@ WORKS = [
     },
     {
         "title": "이 밤에 한 곡 더 · One More Song Tonight",
-        "desc": "",
+        "desc": "LP에서 흐르는 음악과 함께 혼자만의 크리스마스를 보낸다. 꼭 누군가와 함께하지 않아도, 좋아하는 곡을 한 번 더 듣는 시간은 외롭지 않은 온기로 채워진다. 혼자만의 시간이 나의 또 다른 행복이 되길.",
         "image": "work04.jpg",
         "info": "Acrylic on canvas, 17.9×25.8 cm, 2026",
     },
