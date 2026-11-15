@@ -17,7 +17,7 @@ eungyeol-exhibition/
 
 ## 1. 이미지 넣기
 
-`assets/images/` 폴더에 아래 파일명으로 넣습니다. 긴 변은 1600~2000px, 한 장에 1MB 안팎을 권장합니다.
+`assets/images/` 폴더에 아래 파일명으로 넣습니다. 긴 변은 2000px 이하, 한 장에 1MB 미만을 권장합니다. 확장자만 바꾸지 말고 실제 JPEG로 변환하세요.
 
 | 파일명 | 용도 |
 |---|---|
@@ -30,7 +30,22 @@ eungyeol-exhibition/
 이미지가 없으면 해당 자리에 안내 박스가 표시됩니다.
 재료, 크기, 연도 같은 캡션은 `content.py`의 `info` 칸에 적으면 됩니다. 예: `"캔버스에 유채, 72.7×60.6cm, 2026"`
 
+### 이미지 압축
+
+저장소 루트에서 실행합니다. 미리보기는 파일을 바꾸지 않습니다.
+
+```bash
+python scripts/compress_images.py
+python scripts/compress_images.py --apply
+```
+
+긴 변 2000px, 최대 950,000바이트를 목표로 방향 정보를 반영해 JPEG로 저장합니다. 원본은 `.image-originals/`에 최초 한 번 보관하며 Git에서 제외합니다. 이미 기준을 충족한 파일은 건너뜁니다. 옵션 예: `--max-side 1600 --max-bytes 800000`.
+
+원본 TIFF는 보관용으로 저장소 밖에 두세요. 배포에는 압축한 JPEG만 필요합니다.
+
 ## 2. 로컬 실행
+
+검증 환경은 Python 3.13, Streamlit 1.66.1입니다. Cloud에서도 Python 3.13을 선택하세요. Pillow는 이미지 압축 스크립트에서 직접 사용합니다.
 
 ```bash
 pip install -r requirements.txt
@@ -43,6 +58,13 @@ streamlit run app.py
 2. https://share.streamlit.io 에서 **Create app**을 누르고 저장소, 브랜치, `app.py`를 선택합니다.
 3. App URL을 `eungyeol.streamlit.app`처럼 정하고 **Deploy**를 누릅니다.
 4. 완성된 URL로 QR 코드를 만들어 리플릿이나 캡션에 넣습니다.
+
+배포 전 확인:
+
+- `.streamlit/config.toml`과 JPEG 5장이 Git에 포함됐는지 확인합니다.
+- 과거 첫 커밋에 `assets/images/work03.TIF` 대용량 파일이 포함되어 있습니다. 현재 폴더에서 삭제해도 Git 기록에는 남으므로, GitHub에 처음 올리기 전에 해당 파일을 기록에서 제거하거나 배포용 새 저장소를 만들어야 합니다. 기존 기록을 자동으로 재작성하지는 않습니다.
+- 전시 기간·장소·관람 시간과 작품별 `info`는 실제 정보를 확인한 뒤 `content.py`에 입력합니다.
+- 배포 주소에서 모바일 화면, 상단 메뉴 이동, 작품 4점 확대를 확인합니다. 폰트는 Google Fonts와 jsDelivr에서 내려받으므로 외부 접속이 제한되면 대체 글꼴로 표시될 수 있습니다.
 
 > 접속이 한동안 없으면 앱이 잠자기 상태가 됩니다. 전시 기간에는 매일 아침 한 번 접속해서 깨워 두세요.
 

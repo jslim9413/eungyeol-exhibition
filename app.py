@@ -118,7 +118,7 @@ def render_work_card(idx: int, work: dict) -> None:
     if path.exists():
         st.image(str(path), width="stretch")
     else:
-        html(f'<div class="placeholder">assets/images/{work["image"]}<br>파일을 넣어주세요</div>')
+        html('<div class="placeholder">작품 이미지를 준비하고 있습니다.</div>')
     html(f"""
     <div class="work-title">{work['title']}</div>
     {f'<div class="work-info">{work["info"]}</div>' if work.get("info") else ''}

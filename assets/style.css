@@ -78,6 +78,7 @@ html { scroll-behavior: smooth; }
 
 /* ---------- 01 첫 화면 ---------- */
 .hero {
+  box-sizing: border-box;
   min-height: 100vh;
   width: 100vw;
   margin-left: calc(50% - 50vw);
@@ -87,6 +88,12 @@ html { scroll-behavior: smooth; }
   padding: 0 24px;
   background-size: cover; background-position: center;
   position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in { opacity: 1; animation: none; }
+  .scroll-hint { animation: none; }
 }
 .hero-name {
   font-family: 'Gowun Batang', serif;

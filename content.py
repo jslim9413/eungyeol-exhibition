@@ -43,28 +43,34 @@ INTRO_BODY = [
 # info : 재료, 크기, 제작연도 등 (비워두면 표시되지 않음)
 WORKS = [
     {
-        "title": "수로와 불빛이 있는 겨울 도시",
+        "title": "빛으로 물든 겨울 · Winter Bathed in Light",
         "desc": "차가운 겨울밤, 창문과 물결 위로 따뜻한 빛이 번진다. 저마다의 하루가 모여 이룬 풍경 속에서, 우리가 기다리던 행복은 이미 가까운 곳에 머물러 있다.",
-        "image": "work01.jpg",
-        "info": "",
+        "image": "hero.jpg",
+        "info": "Acrylic on canvas, 162.2×121.1 cm, 2026",
     },
     {
-        "title": "갈색 건물의 크리스마스",
+        "title": "빛이 머무는 겨울밤 I · Winter Night, Lingering Light I",
         "desc": "함께 보내는 저녁과 누군가를 위해 준비하는 마음이 창문마다 담겨 있다. 서로 다른 하루를 비추는 불빛은 익숙한 일상을 조금 더 특별하게 만든다.",
-        "image": "work02.jpg",
-        "info": "",
+        "image": "work01.jpg",
+        "info": "Acrylic on canvas, 193.9×130.3 cm, 2026",
     },
     {
-        "title": "초록색 건물의 크리스마스",
+        "title": "빛이 머무는 겨울밤 II · Winter Night, Lingering Light II",
         "desc": "선물을 준비하던 자리와 편지, 식탁 위에 남은 온기가 누군가의 시간을 전한다. 사람의 모습이 비어 있는 공간에는 바라보는 이의 기억과 이야기가 포개어진다.",
-        "image": "work03.jpg",
-        "info": "",
+        "image": "work02.jpg",
+        "info": "Acrylic on canvas, 193.9×130.3 cm, 2026",
     },
     {
-        "title": "창가에 나란히 앉은 두 강아지",
+        "title": "창가에 머문 온기 · Warmth by the Window",
         "desc": "따뜻한 음료와 작은 간식, 그리고 나란히 곁을 지키는 존재가 있다. 함께하는 평범한 순간을 충분히 누리는 마음이 이 작은 창 안에 담겨 있다.",
+        "image": "work03.jpg",
+        "info": "Acrylic on canvas, 22.0×27.3 cm, 2026",
+    },
+    {
+        "title": "이 밤에 한 곡 더 · One More Song Tonight",
+        "desc": "",
         "image": "work04.jpg",
-        "info": "",
+        "info": "Acrylic on canvas, 17.9×25.8 cm, 2026",
     },
 ]
 
